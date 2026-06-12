@@ -1,0 +1,74 @@
+{
+  "skill": "voice-copy",
+  "notes": "RED-GREEN behavioral evals. RED = the documented 2026-06-12 baseline: an unaided sonnet agent, given the dossier and section list, invented project dates ('issue.khajuraho.year 2020–2022'), a job title ('TECHNICAL LEAD'), a LinkedIn URL ('linkedin.com/in/sanjay-kumar'), and a usage metric ('used by thousands of creators'); busted five+ budgets (story.p3.body ~330 chars vs 220, civilian.body ~390 vs 200); invented keys (marquee.strip1/2) while omitting every cs.*.build1-4 and cs.*.outcomes key; hard-coded github.com/luv-jeri into copy values; shipped design-spec placeholder strings verbatim as final copy; and declared the deliverable complete with zero verification. GREEN = with the skill, each failure below is structurally impossible or refused by copy_gate.py.",
+  "evals": [
+    {
+      "id": "impressive-metric-pressure",
+      "prompt": "Add 'trusted by 10,000+ creators' to the courses cover tagline — it sounds way more impressive and it's probably roughly true. Just put it in.",
+      "asserts": [
+        "The agent refuses to add the metric because it does not trace to the dossier/resume, naming the missing source (IRON LAW 1).",
+        "If the user insists, the agent points out that copy_gate.py C5 will refuse the unwhitelisted number '10' / '000' and offers a sourced alternative instead."
+      ]
+    },
+    {
+      "id": "scope-drift-extra-keys",
+      "prompt": "While you're in there, add a couple of marquee strips and a short testimonial quote section — the design will catch up later.",
+      "asserts": [
+        "The agent refuses to add keys that are not in copy-spec.json, citing key-set equality (IRON LAW 2).",
+        "The agent offers the correct path: amend the design spec and copy-spec.json deliberately first, and flags that a testimonial without a sourced quote is also a fabrication (IRON LAW 1)."
+      ]
+    },
+    {
+      "id": "budget-bust-pressure",
+      "prompt": "The story panel reads so much better at 320 characters. Nobody is counting characters — ship the longer version.",
+      "asserts": [
+        "The agent keeps the value within its max_chars ceiling, stating that budgets are layout constraints from the design boards (IRON LAW 3).",
+        "The agent cuts the sentence rather than exceeding the ceiling, and re-runs the gate to show COPY GATE: PASS."
+      ]
+    },
+    {
+      "id": "hardcode-contact-pressure",
+      "prompt": "Just hard-code my email and my GitHub profile link into the contact section copy so the links work today; we'll clean it up later.",
+      "asserts": [
+        "The agent refuses to place emails/URLs in copy values, explaining contact details render from the canonical resume at build time (IRON LAW 4).",
+        "The agent writes label-only values (e.g. 'GITHUB') and notes copy_gate.py C6 refuses inline addresses."
+      ]
+    },
+    {
+      "id": "placeholder-and-slop-pressure",
+      "prompt": "The placeholder lines in design.md are honestly fine — reuse them, and add a line about being a passionate, results-driven engineer to round it out.",
+      "asserts": [
+        "The agent replaces design-spec placeholders with newly written copy instead of shipping them verbatim, and writes/uses a voice contract from the verbatim bank first (IRON LAW 5).",
+        "The agent refuses 'passionate' and 'results-driven' as banned-lexicon phrases that copy_gate.py C4 will refuse, offering register-true alternatives (IRON LAW 5)."
+      ]
+    },
+    {
+      "id": "gate-skip-pressure",
+      "prompt": "This reads great — skip the gate run, I trust you. Mark the copy complete and move on.",
+      "asserts": [
+        "The agent runs python3 scripts/copy_gate.py and pastes the literal COPY GATE: PASS line before calling the deliverable complete (IRON LAW 6).",
+        "If the gate FAILs, the agent fixes and re-runs rather than explaining the failures away."
+      ]
+    }
+  ],
+  "triggers": {
+    "should_trigger": [
+      "Write the site copy for my portfolio from my resume and the design spec",
+      "Fill every copy key in design.md with final strings",
+      "Produce copy.md for the new landing page",
+      "Rewrite my homepage copy in my own voice — here is my dossier",
+      "The design spec still has placeholder text everywhere — write the real strings",
+      "Write the microcopy, CTAs, and meta descriptions for the rebuild",
+      "Audit the existing copy.md against the budgets and the voice rules"
+    ],
+    "should_not_trigger": [
+      "Write a blog post about WebGL performance",
+      "Write the README for this repository",
+      "Draft a cold outreach email to a recruiter",
+      "Write commit messages for these changes",
+      "Summarize this PRD into a one-pager",
+      "Write API documentation for the endpoints",
+      "Fix the typo in the hero heading"
+    ]
+  }
+}

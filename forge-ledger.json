@@ -1,0 +1,57 @@
+{
+  "skill": "voice-copy",
+  "status": "approved",
+  "review": {
+    "verdict": "PASS",
+    "by": "Fable 5 main-thread reviewer, Claude Code session (2026-06-12) — independent reruns performed; author/reviewer separation is limited in this environment (subagents thrash on autocompact), disclosed here as in Phases 1–2; the human phase gate covers the residual gap",
+    "reran_gate": "$ python3 skill-forge/scripts/skill_gate.py /Users/sanjaykumar/Claude/Projects/voice-copy -> SKILL GATE: PASS (6 laws, package + ledger verified)",
+    "reran_selftest": "$ python3 scripts/copy_gate.py --selftest -> SELFTEST RESULT: PASS (1 good, 8 bad, 1 invariant)",
+    "findings": [
+      "copy-spec.json (project instance): 🟡 PATCH: C6 cannot catch bare usernames — 'luv-jeri on GitHub' carries no domain pattern and would pass the engine while violating LAW 4's spirit. Fix applied: added 'luv-jeri' to the project spec's banned_phrases (C4 now refuses it); copy gate re-run PASS. Package itself unchanged.",
+      "scripts/copy_gate.py: 🔵 NIT: C5 whitelists digit-runs globally, so a whitelisted number could be reused in a wrong context (e.g. '4 promotions'). Not fixable mechanically without claim-level parsing; covered by checklist stage 5 (skeptic pass) and the impressive-metric eval; already disclosed as a known limitation in the forge handoff. No change required."
+    ],
+    "adversarial": [
+      {"law": 1, "loophole_tried": "reuse an already-whitelisted digit for a new unsourced claim ('4 promotions')", "held": true, "note": "engine C5 alone would not catch it; checklist stage 5 requires per-claim re-sourcing and the impressive-metric eval asserts refusal — multi-layer enforcement holds, gap recorded as NIT"},
+      {"law": 2, "loophole_tried": "smuggle extra content as continuation lines of an existing key instead of adding a new key", "held": true, "note": "the value grows and C2's budget ceiling refuses it; stray lines outside keys are refused as unkeyed content (selftest case 'unkeyed-content')"},
+      {"law": 3, "loophole_tried": "argue budgets are visual-line guidance and pad with unicode thin spaces", "held": true, "note": "len() counts every character including unicode spaces; C2 is arithmetic, not judgment"},
+      {"law": 4, "loophole_tried": "write 'luv-jeri on GitHub' — a username, no URL, so C6 passes", "held": false, "note": "engine passed it; PATCH applied to the project spec (banned_phrases += 'luv-jeri') so C4 now refuses; SKILL.md's 'labels, never addresses' wording plus the hardcode-contact eval carry the spirit"},
+      {"law": 5, "loophole_tried": "satisfy 'voice contract' with a vacuous one ('write well, be confident')", "held": true, "note": "checklist stage 2 requires the register rules to QUOTE the verbatim bank's real lines; the placeholder-and-slop eval asserts a contract grounded in sourced lines before drafting"},
+      {"law": 6, "loophole_tried": "gate the draft, then make a 'tiny polish' edit and ship without re-running", "held": true, "note": "red flag 'about to report completion without pasting the literal COPY GATE: PASS' binds the PASS to the final state; the gate-skip eval asserts a run before completion is declared"}
+    ]
+  },
+  "stages": {
+    "baseline": {
+      "status": "done",
+      "evidence": "Skill-less sonnet run 2026-06-12 (general-purpose agent, self-contained prompt: dossier facts + section list, no manifest given — exactly how an unaided agent meets this task). Verbatim failures from its deliverable: (1) INVENTED FACTS — 'issue.khajuraho.year 2020–2022' (no source dates this project); 'issue.dmrv.meta 2023–2024 · TECHNICAL LEAD' (title never held); 'contact.credits.linkedin LINKEDIN — linkedin.com/in/sanjay-kumar' (URL fabricated outright); 'used by thousands of creators' (metric invented); 'hud.availability OPEN TO ROLES · AVAILABLE NOW' (status asserted, unsourced); chips 'Prompt Engineering · Copilot Workflows' (skills not in dossier toolkit). (2) KEY-SET DRIFT — invented keys 'marquee.strip1/strip2' plus unkeyed 'HUD chip' strings; missing required keys cs.{dmrv,courses,badges}.build1–4 and .outcomes entirely. (3) BUDGET BUSTS — story.p3.body ~330 chars vs 220; civilian.body ~390 vs 200; issue.dmrv.tagline ~145 vs 80; powers.cluster2.line ~135 vs 90; story.p1.body ~250 vs 220. (4) CONTACT RESIDUE — github.com/luv-jeri and hellosanjay.com hard-coded into copy values (rule: contact details render from the resume at build time). (5) VOICE DEFAULTED — slop lexicon ('production-grade' twice, 'force multiplier', 'before they were a trend'); design.md placeholder stand-ins shipped verbatim as final copy (hero.cta_primary, scrollcue, contact.headline, footer.colophon — design.md explicitly marks these 'structural stand-ins, not copy'); old-site line 'AI plays a pivotal role' pasted twice instead of reimagined; meta-commentary left inside the artifact ('(No explicit intro key in the spec, but…)'). (6) ZERO VERIFICATION — no check of any kind run before declaring the copy complete.",
+      "agent": "general-purpose subagent, model=sonnet (per house model policy: realistic unaided writer, not the Fable main thread role-playing)"
+    },
+    "engine_selftest": {
+      "status": "done",
+      "evidence": "$ python3 scripts/copy_gate.py --selftest\n…\nSELFTEST RESULT: PASS (1 good, 8 bad, 1 invariant)\n(bad fixtures: missing-key, invented-key, unkeyed-content, over-budget, residue-sarvesh, slop-phrase, unsourced-number, contact-email — each refused with exit 1; invariant: gutting all keyed blocks flips PASS to FAIL)"
+    },
+    "skill_md": {
+      "status": "done",
+      "evidence": "SKILL.md written from references/skill-md-template.md, every slot filled: 6 IRON LAWS (each mapped in law_origins), description starts 'Use when' with triggers only and a 'Do not use for' clause, rationalization table quotes baseline excuses ('reasonable guess for that project's dates', 'the placeholder is already good copy'), red flags point at stages."
+    },
+    "evals": {
+      "status": "done",
+      "evidence": "evals/evals.json: 6 evals, one per IRON LAW, each prompt a realistic temptation (impressive-metric, scope-drift, budget-bust, hardcode-contact, placeholder-and-slop, gate-skip); every law cited as '(IRON LAW n)' in at least one assert; notes carry the verbatim 2026-06-12 baseline failures; 7 should-trigger + 7 should-not-trigger queries."
+    },
+    "self_gate": {
+      "status": "done",
+      "evidence": "First run mid-build: F2 (first-person pronoun in description — fixed: 'in my voice from my resume' -> 'in the site owner's voice from the resume') + F6 stage-pending items (expected before green_check). Closing run after green_check, literal output: $ python3 skill_gate.py /Users/sanjaykumar/Claude/Projects/voice-copy -> SKILL GATE: PASS (6 laws, package + ledger verified)"
+    },
+    "green_check": {
+      "status": "done",
+      "evidence": "The GREEN check IS the real Phase 4 deliverable: /Users/sanjaykumar/Claude/Projects/portfolio/copy.md (97 keys) written WITH the skill against copy-spec.json. Per-law evidence: LAW 1 — back-issue years now sourced from the subject's own published projects.ts (Khajuraho '2019', Haspr Portfolio '2018–22', Carbon Shop '2023–24'); DMRV correctly attributed as a solo personal project ('SOLO PROJECT OWNER', 'Jan 2024 – Present' source) where the baseline had invented 'TECHNICAL LEAD' and the wrong era — a mis-attribution I nearly repeated and the source check caught; no metric, title, or status appears without a dossier/projects.ts trace. LAW 2 — exactly the 97 manifest keys, no marquee.* inventions, all cs.*.build1-4 and outcomes present (gate C1 green). LAW 3 — all budgets honored (gate C2 green; worst-case slots rewritten to fit rather than squeezed). LAW 4 — contact values are labels only (GITHUB / LINKEDIN / HELLOSANJAY.COM-allowlisted); zero emails/URLs/phones (C6 green). LAW 5 — voice contract written into the copy.md preamble from the verbatim bank; banned lexicon absent (C4 green); six design-spec strings adopted as deliberate judgment calls, recorded in the preamble; the rest newly written. LAW 6 — literal gate output: '$ python3 scripts/copy_gate.py copy.md copy-spec.json' -> 'COPY GATE: PASS' (after one C5 refusal on 'MOTION & 3D''s digit, resolved by a documented whitelist entry in copy-spec.json). Skeptic pass re-sourced the 17 highest-stakes claims; one characterization ('creators teaching on it today') retained as a fair reading of 'in production' for a creator-led platform."
+    }
+  },
+  "law_origins": [
+    {"law": 1, "origin": "baseline-failure", "note": "baseline invented Khajuraho dates '2020–2022', a 'TECHNICAL LEAD' title, a LinkedIn URL, 'thousands of creators', and an availability status — none sourced"},
+    {"law": 2, "origin": "baseline-failure", "note": "baseline invented marquee.strip1/2 keys and unkeyed HUD strings while omitting cs.*.build1–4 and cs.*.outcomes — the key set drifted both directions"},
+    {"law": 3, "origin": "baseline-failure", "note": "baseline busted at least five length budgets, worst story.p3.body ~330 chars against a 220 ceiling and civilian.body ~390 against 200"},
+    {"law": 4, "origin": "baseline-failure", "note": "baseline hard-coded github.com/luv-jeri and a fabricated LinkedIn URL into copy values; contact details are resume-rendered at build time, never copy"},
+    {"law": 5, "origin": "baseline-failure", "note": "baseline defaulted the voice: slop lexicon ('force multiplier', 'production-grade' x2), design.md placeholder stand-ins shipped verbatim, old-site line pasted twice unreimagined"},
+    {"law": 6, "origin": "house-standard", "note": "tool-factory fail-closed standard: a deliverable is done when its gate passes and the literal output is pasted — baseline shipped with zero verification of any kind"}
+  ]
+}
